@@ -1,5 +1,6 @@
 ---
-title: "Download Lc0"
+summary: Get the latest stable Lc0 builds for Windows, Linux and macOS.
+title: Download Lc0
 weight: 200
 ---
 

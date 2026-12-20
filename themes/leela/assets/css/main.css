@@ -13,48 +13,10 @@
     --font-size-h2: 2rem;
     --font-size-h1: 2.5rem;
 
-    /* Core Colors */
-    --color-white: #fff;
-    --color-black: #000;
-    --color-black-rgb: 0, 0, 0;
-    --color-gray-300: #e9ecef;
-    --color-gray-600: #666;
-    --color-gray-700: #333;
-    --black-rgb: 0, 0, 0;
-
-
-    /* Color palette */
+    /* Color palette - shared across themes */
     --color-accent: hsl(327, 82%, 51%);
-    --color-float-ui: #fafad2;
     
-    --border-color: hsl(223.81 0% 90%);
-    --border-color-active: hsl(327, 82%, 51%);
-
-
-    
-    --color-border-primary: var(--border-color);
-    --color-border-active: var(--border-color-active);
-
-    
-    /* Text colors */
-    --color-text-primary: var(--color-black);
-    --color-text-secondary: var(--color-gray-700);
-    --color-text-tertiary: var(--color-gray-600);
-    --color-link: var(--color-accent);
-    --color-button-text: var(--color-white);
-
-    /* Background colors */
-    --color-bg-primary: var(--color-white);
-    --color-bg-secondary: hsl(231, 47%, 97%);
-    --color-footer-bg: var(--color-bg-secondary);
-    --color-footer-icon: hsl(231, 17%, 60%);
-
-
-    /* Effects */
-    --shadow-color: rgba(var(--black-rgb), 0.1);
-    --feature-icon-color: var(--color-accent);
-    
-    /* Alert color variables */
+    /* Alert color variables - shared across themes */
     --alert-color-note: hsl(210, 80%, 60%);
     --alert-bg-note: hsla(210, 80%, 60%, 0.15);
     --alert-header-note: hsl(210, 80%, 40%);
@@ -78,28 +40,119 @@
     --alert-color-info: hsl(180, 70%, 50%);
     --alert-bg-info: hsla(180, 70%, 50%, 0.15);
     --alert-header-info: hsl(180, 70%, 35%);
-
 }
 
+/* Light theme (default) */
+:root,
+.theme-light {
+    /* Core Colors */
+    --color-white: #fff;
+    --color-black: #000;
+    --color-black-rgb: 0, 0, 0;
+    --color-gray-300: #e9ecef;
+    --color-gray-600: #666;
+    --color-gray-700: #333;
+    --black-rgb: 0, 0, 0;
+
+    --color-float-ui: #fafad2;
+    
+    --border-color: hsl(223.81 0% 90%);
+    --border-color-active: hsl(327, 82%, 51%);
+    
+    --color-border-primary: var(--border-color);
+    --color-border-active: var(--border-color-active);
+    
+    /* Text colors */
+    --color-text-primary: var(--color-black);
+    --color-text-secondary: var(--color-gray-700);
+    --color-text-tertiary: var(--color-gray-600);
+    --color-link: var(--color-accent);
+    --color-button-text: var(--color-white);
+
+    /* Background colors */
+    --color-bg-primary: var(--color-white);
+    --color-bg-secondary: hsl(231, 47%, 97%);
+    --color-footer-bg: var(--color-bg-secondary);
+    --color-footer-icon: hsl(231, 17%, 60%);
+
+    /* Effects */
+    --shadow-color: rgba(var(--black-rgb), 0.1);
+    --feature-icon-color: var(--color-accent);
+}
+
+/* Dark theme */
+.theme-dark {
+    /* Core Colors */
+    --color-white: #f8f9fa;
+    --color-black: #212529;
+    --color-black-rgb: 33, 37, 41;
+    --color-gray-300: #74808b;
+    --color-gray-600: #adb5bd;
+    --color-gray-700: #e9ecef;
+    --black-rgb: 33, 37, 41;
+
+    --color-float-ui: #343a40; /* A yellow felt too bright */
+    
+    --border-color: hsl(210, 14%, 30%);
+    --border-color-active: hsl(327, 82%, 51%);
+    
+    --color-border-primary: var(--border-color);
+    --color-border-active: var(--border-color-active);
+    
+    /* Text colors */
+    --color-text-primary: var(--color-white);
+    --color-text-secondary: var(--color-gray-600);
+    --color-text-tertiary: var(--color-gray-300);
+    --color-link: var(--color-accent);
+    --color-button-text: var(--color-white);
+
+    /* Background colors */
+    --color-bg-primary: #121416; 
+    --color-bg-secondary: #2d3239;
+    --color-footer-bg: var(--color-black);
+    --color-footer-icon: hsl(231, 17%, 70%);
+
+    /* Effects */
+    --shadow-color: rgba(var(--black-rgb), 0.1);
+    --feature-icon-color: var(--color-accent);
+}
+
+/* System theme - respects user's OS preference */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.theme-light):not(.theme-dark) {
+      /* Core Colors */
       --color-white: #f8f9fa;
       --color-black: #212529;
       --color-black-rgb: 33, 37, 41;
       --color-gray-300: #74808b;
       --color-gray-600: #adb5bd;
       --color-gray-700: #e9ecef;
+      --black-rgb: 33, 37, 41;
 
       --color-float-ui: #343a40; /* A yellow felt too bright */
-      --color-border-primary: hsl(210, 14%, 30%);
       
+      --border-color: hsl(210, 14%, 30%);
+      --border-color-active: hsl(327, 82%, 51%);
+      
+      --color-border-primary: var(--border-color);
+      --color-border-active: var(--border-color-active);
+      
+      /* Text colors */
       --color-text-primary: var(--color-white);
       --color-text-secondary: var(--color-gray-600);
       --color-text-tertiary: var(--color-gray-300);
+      --color-link: var(--color-accent);
+      --color-button-text: var(--color-white);
+
+      /* Background colors */
       --color-bg-primary: #121416; 
       --color-bg-secondary: #2d3239;
       --color-footer-bg: var(--color-black);
       --color-footer-icon: hsl(231, 17%, 70%);
+
+      /* Effects */
+      --shadow-color: rgba(var(--black-rgb), 0.1);
+      --feature-icon-color: var(--color-accent);
   }
 }
 
@@ -187,13 +240,30 @@ header {
 
 .main-menu>ul>li>a {
     padding: 10px 14px;
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     font-weight: 400;
     text-decoration: none;
 }
 
 .main-menu>ul>li.active>a {
     font-weight: 700;
+}
+
+.main-menu>ul>li>button#theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;  
+  padding: 10px 14px;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-menu>ul>li>button#theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
 /* Mobile Styles */
@@ -274,6 +344,13 @@ header {
         background: rgba(0, 0, 0, 0.5);
         z-index: 999;
     }
+
+    .menu-item-theme-switch {
+        order: 999;
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid var(--color-footer-bg);
+    }
 }
 
 /* Content */
@@ -350,7 +427,7 @@ pre.chroma code {
 
 code {
     font-family: "roboto mono", monospace;
-    font-size: 0.8rem;
+    font-size: 80%;
     background: var(--color-footer-bg);
     padding: 3px 6px;
     border-radius: 3px;
@@ -448,6 +525,7 @@ main {
 
 .content-container {
     overflow-x: auto;
+    width: 100%;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -625,7 +703,7 @@ footer {
 .footer-content>a {
     display: inline-flex;
     align-items: center;
-    margin-left: 8px;
+    margin-left: 0.5rem;
     color: var(--color-footer-icon);
 }
 
@@ -656,6 +734,25 @@ footer {
 .blog-summary-title a {
     font-size: 1.2rem;
 }
+
+nav.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+    padding: 1rem 0;
+}
+
+.pagination-prev, .pagination-next {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+}
+
+.pagination-disabled {
+    color: var(--color-text-tertiary);
+    pointer-events: none;
+}
+
 
 /* Base Alert Styles */
 .alert {
@@ -1093,4 +1190,65 @@ footer {
   animation: pulse-highlight 3.5s ease-out;
   position: relative;
   z-index: 1;
+}
+
+/* Language Dropdown Styles */
+.language-dropdown {
+  position: relative;
+  float: right;
+}
+
+.hero .language-dropdown {
+  position: absolute;
+  right: 0;
+  top: 0;
+  float: none;
+}
+
+.language-dropdown-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 1.1em;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+}
+
+.language-dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 140px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-radius: 0.5em;
+  margin-top: 6px;
+  z-index: 1002;
+  padding: 0.3em 0;
+}
+
+.language-dropdown-menu.show {
+  display: block;
+}
+
+.language-dropdown-menu li {
+  list-style: none;
+}
+
+.language-dropdown-menu a {
+  display: block;
+  padding: 8px 18px;
+  color: var(--content-color);
+  text-decoration: none;
+  font-size: 1em;
+  transition: background 0.15s;
+}
+
+.language-dropdown-menu a:hover {
+  background: var(--footer-bg-color);
+  color: var(--link-color);
 }
